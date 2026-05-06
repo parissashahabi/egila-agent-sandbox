@@ -2,6 +2,11 @@
  * Express application entry point.
  *
  * Sets up middleware, mounts routers, and starts the HTTP server.
+ *
+ * Route visibility:
+ *   Public  – accessible without authentication.
+ *   Private – protected by the `authenticate` middleware; returns 401 if the
+ *             caller is not logged in.
  */
 
 'use strict';
@@ -10,6 +15,7 @@ require('dotenv').config();
 
 const express = require('express');
 const authRouter = require('./routes/auth');
+const { authenticate } = require('./middleware/auth');
 
 const app = express();
 
@@ -44,10 +50,34 @@ app.use((req, _res, next) => {
 // Routes
 // ---------------------------------------------------------------------------
 
+// --- Public routes ---
+
+// Auth endpoints (/auth/register and /auth/login are public; /auth/me and
+// /auth/logout are protected internally by the auth router).
 app.use('/auth', authRouter);
 
-// Health-check
+// Health-check (public – no authentication needed)
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+
+// ---------------------------------------------------------------------------
+// Private routes
+//
+// Apply `authenticate` to any router/prefix that should be accessible only
+// to logged-in users.  Two patterns are shown below:
+//
+//   Pattern A – protect an entire prefix with a single app.use() call:
+//     app.use('/api', authenticate, apiRouter);
+//
+//   Pattern B – protect individual routes inline (used in src/routes/auth.js
+//     for /auth/me and /auth/logout).
+//
+// The example below uses Pattern A for a hypothetical /api prefix.
+// Remove or replace it with your actual private routers.
+// ---------------------------------------------------------------------------
+
+// Example: protect all /api/* routes (uncomment when you add an api router)
+// const apiRouter = require('./routes/api');
+// app.use('/api', authenticate, apiRouter);
 
 // ---------------------------------------------------------------------------
 // Error handling
