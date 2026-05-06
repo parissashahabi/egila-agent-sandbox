@@ -1,0 +1,26 @@
+{
+  "name": "auth-system",
+  "version": "1.0.0",
+  "description": "Authentication system with user model, sessions, and JWT support",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:migrate:prod": "npx prisma migrate deploy",
+    "db:studio": "npx prisma studio",
+    "db:generate": "npx prisma generate",
+    "test": "node --test src/**/*.test.js src/models/*.test.js"
+  },
+  "keywords": ["auth", "express", "prisma", "bcrypt", "jwt"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^7.8.0",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "prisma": "^7.8.0"
+  }
+}
